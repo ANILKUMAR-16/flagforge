@@ -1,0 +1,21 @@
+name: unpack
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle
+        run: |
+          if [ ! -f bundle.tgz ]; then exit 0; fi
+          tar xzf bundle.tgz
+          git rm -q bundle.tgz
+          git config user.name "ANILKUMAR-16"
+          git config user.email "ANILKUMAR-16@users.noreply.github.com"
+          git add -A
+          git commit -m "Add app, components and lib"
+          git push
